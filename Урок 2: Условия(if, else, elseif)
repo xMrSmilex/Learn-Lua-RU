@@ -6,11 +6,15 @@
 
 В Lua это пишется так:
 
+```lua
+```lua
 if на_улице_дождь then
     print("Берём зонт")
 else
     print("Идём так")
+```
 end
+```
 
 ## Как работают условия
 
@@ -20,13 +24,19 @@ end
 
 Обязательная структура:
 
+```lua
+```lua
 if условие then
     -- код если условие верно
 else
     -- код если условие не верно
+```
 end
+```
 
+```lua
 end ОБЯЗАТЕЛЬНО в конце! Без него будет ошибка.
+```
 
 ## Знаки сравнения
 
@@ -41,21 +51,37 @@ end ОБЯЗАТЕЛЬНО в конце! Без него будет ошибк�
 
 Примеры:
 
+```lua
+```lua
 local age = 18
+```
+```
 
+```lua
+```lua
 if age >= 18 then
     print("Можно водить машину")
 else
     print("Ещё рано")
+```
 end
+```
 
+```lua
+```lua
 local password = "1234"
+```
+```
 
+```lua
+```lua
 if password == "1234" then
     print("Доступ открыт")
 else
     print("Неверный пароль")
+```
 end
+```
 
 ## Важно про == и =
 
@@ -64,15 +90,25 @@ end
 
 Частая ошибка новичков:
 
+```lua
+```lua
 if x = 10 then  -- ОШИБКА! Должно быть ==
 if x == 10 then -- ПРАВИЛЬНО
+```
+```
 
 ## elseif — несколько проверок
 
 Если нужно проверить несколько условий подряд, используй elseif:
 
+```lua
+```lua
 local temperature = 25
+```
+```
 
+```lua
+```lua
 if temperature > 30 then
     print("Жарко!")
 elseif temperature > 20 then
@@ -81,7 +117,9 @@ elseif temperature > 10 then
     print("Прохладно")
 else
     print("Холодно!")
+```
 end
+```
 
 Как это работает:
 
@@ -93,8 +131,14 @@ end
 
 Ещё пример с оценками:
 
+```lua
+```lua
 local grade = 85
+```
+```
 
+```lua
+```lua
 if grade >= 90 then
     print("Отлично!")
 elseif grade >= 75 then
@@ -103,43 +147,69 @@ elseif grade >= 60 then
     print("Удовлетворительно")
 else
     print("Надо подучить")
+```
 end
+```
 
 ## and — и (оба условия должны быть верны)
 
+```lua
+```lua
 local age = 20
 local hasLicense = true
+```
+```
 
+```lua
+```lua
 if age >= 18 and hasLicense == true then
     print("Можно за руль")
 else
     print("Нельзя за руль")
+```
 end
+```
 
 Оба условия должны быть true. Если хоть одно false — всё условие false.
 
 ## or — или (хотя бы одно условие верно)
 
+```lua
+```lua
 local hasKey = false
 local knowsCode = true
+```
+```
 
+```lua
+```lua
 if hasKey == true or knowsCode == true then
     print("Дверь открыта")
 else
     print("Дверь закрыта")
+```
 end
+```
 
 Хотя бы одно условие должно быть true.
 
 ## not — не (переворачивает значение)
 
+```lua
+```lua
 local isRaining = false
+```
+```
 
+```lua
+```lua
 if not isRaining then
     print("Дождя нет, идём гулять")
 else
     print("Дождь, сидим дома")
+```
 end
+```
 
 not превращает true в false, а false в true.
 
@@ -147,9 +217,15 @@ not превращает true в false, а false в true.
 
 Можно делать условие внутри другого условия:
 
+```lua
+```lua
 local time = 14
 local isWeekend = true
+```
+```
 
+```lua
+```lua
 if isWeekend then
     if time < 12 then
         print("Спим дальше")
@@ -158,7 +234,9 @@ if isWeekend then
     end
 else
     print("На учёбу")
+```
 end
+```
 
 Каждому if нужен свой end.
 
@@ -166,13 +244,21 @@ end
 
 Используем % (остаток от деления) чтобы проверить чётное ли число:
 
+```lua
+```lua
 local number = 7
+```
+```
 
+```lua
+```lua
 if number % 2 == 0 then
     print("Чётное")
 else
     print("Нечётное")
+```
 end
+```
 
 Если число делится на 2 без остатка — оно чётное.
 
@@ -180,53 +266,93 @@ end
 
 Можно проверить делится ли число на любое другое:
 
+```lua
+```lua
 local number = 15
+```
+```
 
+```lua
+```lua
 if number % 5 == 0 then
     print("Делится на 5")
 else
     print("Не делится на 5")
+```
 end
+```
 
+```lua
+```lua
 if number % 3 == 0 then
     print("Делится на 3")
+```
 end
+```
 
 ## Булевы переменные в условиях
 
 Если переменная уже true или false, можно писать короче:
 
+```lua
+```lua
 local isAdmin = true
+```
+```
 
+```lua
+```lua
 if isAdmin then         -- то же что: if isAdmin == true then
     print("Доступ разрешён")
+```
 end
+```
 
+```lua
+```lua
 if not isAdmin then     -- то же что: if isAdmin == false then
     print("Доступ запрещён")
+```
 end
+```
 
 ## Частые ошибки
 
 Ошибка 1: забыл then
+```lua
+```lua
 if x > 5       -- ОШИБКА!
 if x > 5 then  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 2: забыл end
+```lua
+```lua
 if x > 5 then
     print("Да")
 -- ОШИБКА! Нет end
+```
+```
 
 Ошибка 3: перепутал = и ==
+```lua
+```lua
 if x = 5 then   -- ОШИБКА!
 if x == 5 then  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 4: лишний else
+```lua
+```lua
 if x > 5 then
     print("Да")
 else            -- первый else
 else            -- ОШИБКА! Второй else
+```
 end
+```
 
 Можно только ОДИН else после if.
 
@@ -253,30 +379,48 @@ end
 
 -- Урок 2: Условия
 
+```lua
+```lua
 print("========== УРОК 2: УСЛОВИЯ ==========")
 print("")
+```
+```
 
+```lua
 -- Простое условие
+```lua
 local age = 20
 print("Возраст: " .. age)
 if age >= 18 then
     print("Можно водить машину")
 else
     print("Ещё рано")
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Проверка пароля
+```lua
 local password = "1234"
 print("Пароль: " .. password)
 if password == "1234" then
     print("Доступ открыт")
 else
     print("Неверный пароль")
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- elseif
+```lua
 local temperature = 25
 print("Температура: " .. temperature)
 if temperature > 30 then
@@ -287,10 +431,16 @@ elseif temperature > 10 then
     print("Прохладно")
 else
     print("Холодно!")
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- and
+```lua
 local hasKey = true
 local knowsCode = false
 print("Ключ: " .. tostring(hasKey) .. ", Код: " .. tostring(knowsCode))
@@ -298,30 +448,48 @@ if hasKey or knowsCode then
     print("Дверь открыта")
 else
     print("Дверь закрыта")
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Проверка чётности
+```lua
 local number = 7
 print("Число: " .. number)
 if number % 2 == 0 then
     print("Чётное")
 else
     print("Нечётное")
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Проверка делимости
+```lua
 local num = 15
 print("Число: " .. num)
 if num % 3 == 0 and num % 5 == 0 then
     print("Делится на 3 и на 5!")
 else
     print("Не делится на 3 и 5 одновременно")
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Вложенные условия
+```lua
 local time = 14
 local isWeekend = true
 print("Время: " .. time .. ", Выходной: " .. tostring(isWeekend))
@@ -333,7 +501,13 @@ if isWeekend then
     end
 else
     print("На учёбу")
+```
 end
+```
 
+```lua
+```lua
 print("")
 print("========== КОНЕЦ УРОКА 2 ==========")
+```
+```

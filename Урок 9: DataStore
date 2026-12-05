@@ -23,38 +23,64 @@ DataStore работает только в серверных скриптах (
 
 Структура:
 
+```lua
+```lua
 local DataStoreService = game:GetService("DataStoreService")
 local myDataStore = DataStoreService:GetDataStore("ИмяХранилища")
+```
+```
 
 ## Сохранение данных
 
+```lua
+```lua
 local DataStoreService = game:GetService("DataStoreService")
 local coinStore = DataStoreService:GetDataStore("Coins")
+```
+```
 
+```lua
 -- Сохраняем монеты игрока
+```lua
 local function saveCoins(player, amount)
     local key = player.UserId  -- уникальный ключ = ID игрока
     local success, errorMessage = pcall(function()
         coinStore:SetAsync(key, amount)
     end)
+```
+```
     
+```lua
+```lua
     if success then
         print("Сохранено: " .. amount .. " монет для " .. player.Name)
     else
         warn("Ошибка сохранения: " .. errorMessage)
     end
+```
 end
+```
 
 ## Загрузка данных
 
+```lua
+```lua
 local function loadCoins(player)
     local key = player.UserId
     local coins = 0  -- значение по умолчанию
+```
+```
     
+```lua
+```lua
     local success, data = pcall(function()
         return coinStore:GetAsync(key)
     end)
+```
+```
     
+```lua
+```lua
     if success and data then
         coins = data
         print("Загружено: " .. coins .. " монет для " .. player.Name)
@@ -62,75 +88,139 @@ local function loadCoins(player)
         print("Новый игрок: " .. player.Name .. ", выдаём 100 монет")
         coins = 100  -- стартовый бонус
     end
+```
+```
     
+```lua
+```lua
     return coins
+```
 end
+```
 
 ## Полный пример сохранения монет
 
 Вставь в ServerScriptService:
 
+```lua
+```lua
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local coinStore = DataStoreService:GetDataStore("PlayerCoins")
+```
+```
 
+```lua
 -- Таблица для хранения монет во время игры
+```lua
 local playerCoins = {}
+```
+```
 
+```lua
 -- Загрузка при заходе
+```lua
 Players.PlayerAdded:Connect(function(player)
     local key = player.UserId
     local coins = 100  -- по умолчанию
+```
+```
     
+```lua
+```lua
     local success, data = pcall(function()
         return coinStore:GetAsync(key)
     end)
+```
+```
     
+```lua
+```lua
     if success and data then
         coins = data
     end
+```
+```
     
+```lua
+```lua
     playerCoins[player.UserId] = coins
     print(player.Name .. " зашёл. Монет: " .. coins)
+```
 end)
+```
 
+```lua
 -- Сохранение при выходе
+```lua
 Players.PlayerRemoving:Connect(function(player)
     local key = player.UserId
     local coins = playerCoins[player.UserId]
+```
+```
     
+```lua
+```lua
     if coins then
         local success, errorMessage = pcall(function()
             coinStore:SetAsync(key, coins)
         end)
+```
+```
         
+```lua
+```lua
         if success then
             print("Сохранено для " .. player.Name .. ": " .. coins .. " монет")
         else
             warn("Ошибка сохранения: " .. errorMessage)
         end
     end
+```
+```
     
+```lua
+```lua
     playerCoins[player.UserId] = nil  -- очищаем память
+```
 end)
+```
 
 ## Сохранение таблицы (несколько значений)
 
 Можно сохранять целую таблицу с разными данными:
 
+```lua
+```lua
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local dataStore = DataStoreService:GetDataStore("PlayerData")
+```
+```
 
+```lua
+```lua
 local playerData = {}
+```
+```
 
+```lua
+```lua
 Players.PlayerAdded:Connect(function(player)
     local key = player.UserId
+```
+```
     
+```lua
+```lua
     local success, data = pcall(function()
         return dataStore:GetAsync(key)
     end)
+```
+```
     
+```lua
+```lua
     if success and data then
         playerData[player.UserId] = data
     else
@@ -142,47 +232,75 @@ Players.PlayerAdded:Connect(function(player)
             items = {"Меч"}
         }
     end
+```
+```
     
+```lua
+```lua
     local d = playerData[player.UserId]
     print(player.Name .. ": уровень " .. d.level .. ", монет " .. d.coins)
+```
 end)
+```
 
+```lua
+```lua
 Players.PlayerRemoving:Connect(function(player)
     local key = player.UserId
     local data = playerData[player.UserId]
+```
+```
     
+```lua
+```lua
     if data then
         pcall(function()
             dataStore:SetAsync(key, data)
         end)
     end
+```
+```
     
+```lua
+```lua
     playerData[player.UserId] = nil
+```
 end)
+```
 
 Как обратиться к данным во время игры:
 
+```lua
+```lua
 local function addCoins(player, amount)
     local data = playerData[player.UserId]
     if data then
         data.coins = data.coins + amount
         print(player.Name .. " получил " .. amount .. " монет. Всего: " .. data.coins)
     end
+```
 end
+```
 
+```lua
+```lua
 local function levelUp(player)
     local data = playerData[player.UserId]
     if data then
         data.level = data.level + 1
         print(player.Name .. " повысил уровень до " .. data.level)
     end
+```
 end
+```
 
 ## Автосохранение каждые 60 секунд
 
 Иногда игроки вылетают без сохранения. Лучше сохранять периодически:
 
 -- Автосохранение каждую минуту
+```lua
+```lua
 task.spawn(function()
     while true do
         wait(60)
@@ -197,26 +315,40 @@ task.spawn(function()
         end
         print("Автосохранение выполнено")
     end
+```
 end)
+```
 
 ## UpdateAsync — безопасное обновление
 
 SetAsync просто перезаписывает данные. UpdateAsync позволяет прочитать, изменить и сохранить одной операцией:
 
+```lua
+```lua
 local function addCoinsSafe(player, amount)
     local key = player.UserId
+```
+```
     
+```lua
+```lua
     local success, newValue = pcall(function()
         return coinStore:UpdateAsync(key, function(oldValue)
             oldValue = oldValue or 0  -- если nil (новый игрок)
             return oldValue + amount
         end)
     end)
+```
+```
     
+```lua
+```lua
     if success then
         print(player.Name .. " получил " .. amount .. " монет. Всего: " .. newValue)
     end
+```
 end
+```
 
 UpdateAsync надёжнее чем SetAsync, особенно если несколько скриптов меняют одни данные.
 
@@ -231,8 +363,12 @@ UpdateAsync надёжнее чем SetAsync, особенно если неск
 
 ## Ключ — строка, не число
 
+```lua
+```lua
 local key = tostring(player.UserId)  -- ПРАВИЛЬНО
 local key = player.UserId             -- может не сработать
+```
+```
 
 Лучше всегда превращать в строку.
 
@@ -240,16 +376,24 @@ local key = player.UserId             -- может не сработать
 
 Всегда оборачивай запросы к DataStore в pcall:
 
+```lua
+```lua
 local success, result = pcall(function()
     return dataStore:GetAsync(key)
+```
 end)
+```
 
+```lua
+```lua
 if success then
     -- используй result
 else
     -- произошла ошибка, result содержит сообщение
     warn("Ошибка DataStore: " .. result)
+```
 end
+```
 
 Без pcall ошибка вызовет краш скрипта.
 
@@ -265,8 +409,12 @@ DataStore работает ТОЛЬКО в серверных скриптах!
 Не сохраняй каждый раз когда игрок получает монету. Сохраняй раз в минуту или при выходе.
 
 Ошибка 4: ключ не строка
+```lua
+```lua
 local key = player.UserId  -- может не работать
 local key = tostring(player.UserId)  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 5: сохранение огромных данных
 Не сохраняй целые карты или модели. Только числа, строки, небольшие таблицы.
@@ -294,22 +442,44 @@ local key = tostring(player.UserId)  -- ПРАВИЛЬНО
 
 -- Урок 9: DataStore
 
+```lua
+```lua
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local dataStore = DataStoreService:GetDataStore("PlayerData")
+```
+```
 
+```lua
+```lua
 print("========== УРОК 9: DATASTORE ==========")
+```
+```
 
+```lua
+```lua
 local playerData = {}
+```
+```
 
+```lua
 -- Загрузка при заходе
+```lua
 Players.PlayerAdded:Connect(function(player)
     local key = tostring(player.UserId)
+```
+```
     
+```lua
+```lua
     local success, data = pcall(function()
         return dataStore:GetAsync(key)
     end)
+```
+```
     
+```lua
+```lua
     if success and data then
         playerData[player.UserId] = data
         print(player.Name .. " зашёл. Уровень: " .. data.level .. ", Монет: " .. data.coins)
@@ -321,24 +491,40 @@ Players.PlayerAdded:Connect(function(player)
         }
         print(player.Name .. " — новый игрок! Выдано 100 монет.")
     end
+```
 end)
+```
 
+```lua
 -- Сохранение при выходе
+```lua
 Players.PlayerRemoving:Connect(function(player)
     local key = tostring(player.UserId)
     local data = playerData[player.UserId]
+```
+```
     
+```lua
+```lua
     if data then
         pcall(function()
             dataStore:SetAsync(key, data)
         end)
         print("Сохранено для " .. player.Name)
     end
+```
+```
     
+```lua
+```lua
     playerData[player.UserId] = nil
+```
 end)
+```
 
+```lua
 -- Автосохранение каждые 60 секунд
+```lua
 task.spawn(function()
     while true do
         wait(60)
@@ -352,7 +538,13 @@ task.spawn(function()
         end
         print("Автосохранение...")
     end
+```
 end)
+```
 
+```lua
+```lua
 print("Система сохранения готова!")
 print("========== КОНЕЦ УРОКА 9 ==========")
+```
+```

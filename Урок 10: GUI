@@ -21,20 +21,32 @@ ScrollingFrame — прокручиваемая область
 В StarterGui создай LocalScript:
 
 -- Создаём контейнер
+```lua
+```lua
 local gui = Instance.new("ScreenGui")
 gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+```
+```
 
+```lua
 -- Создаём кнопку
+```lua
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 200, 0, 50)   -- ширина 200, высота 50
 button.Position = UDim2.new(0.5, -100, 0.5, -25)  -- по центру
 button.Text = "Нажми меня!"
 button.Parent = gui
+```
+```
 
+```lua
 -- Обработчик нажатия
+```lua
 button.MouseButton1Click:Connect(function()
     print("Кнопка нажата!")
+```
 end)
+```
 
 ## UDim2 — позиция и размер
 
@@ -59,6 +71,8 @@ UDim2.new(0.5, -100, 1, -60)  -- половина ширины, снизу 60 п
 
 ## Текст (TextLabel)
 
+```lua
+```lua
 local label = Instance.new("TextLabel")
 label.Size = UDim2.new(0, 300, 0, 30)
 label.Position = UDim2.new(0.5, -150, 0.1, 0)
@@ -68,79 +82,119 @@ label.TextSize = 24  -- размер шрифта
 label.Font = Enum.Font.GothamBold  -- жирный шрифт
 label.BackgroundTransparency = 1  -- прозрачный фон
 label.Parent = gui
+```
+```
 
 ## Изменение текста из скрипта
 
+```lua
+```lua
 local coins = 0
 local label = Instance.new("TextLabel")
 label.Parent = gui
 -- ... настройки ...
+```
+```
 
+```lua
+```lua
 button.MouseButton1Click:Connect(function()
     coins = coins + 1
     label.Text = "Монет: " .. coins
+```
 end)
+```
 
 ## Полоска здоровья (Frame)
 
+```lua
+```lua
 local healthBar = Instance.new("Frame")
 healthBar.Size = UDim2.new(0, 200, 0, 20)
 healthBar.Position = UDim2.new(0, 10, 0, 10)
 healthBar.BackgroundColor3 = Color3.fromRGB(255, 0, 0)  -- красный
 healthBar.Parent = gui
+```
+```
 
+```lua
 -- Меняем размер при получении урона
+```lua
 local health = 100
 healthBar.Size = UDim2.new(health / 100, 0, 0, 20)  -- пропорционально здоровью
+```
+```
 
 ## Поле ввода (TextBox)
 
+```lua
+```lua
 local textBox = Instance.new("TextBox")
 textBox.Size = UDim2.new(0, 200, 0, 30)
 textBox.Position = UDim2.new(0.5, -100, 0.5, 0)
 textBox.PlaceholderText = "Введи что-нибудь..."
 textBox.Text = ""
 textBox.Parent = gui
+```
+```
 
+```lua
 -- Когда игрок нажимает Enter
+```lua
 textBox.FocusLost:Connect(function(enterPressed)
     if enterPressed then
         print("Игрок ввёл: " .. textBox.Text)
     end
+```
 end)
+```
 
 ## Картинка (ImageLabel)
 
 Сначала загрузи картинку в Roblox (вкладка Images).
 
+```lua
+```lua
 local image = Instance.new("ImageLabel")
 image.Size = UDim2.new(0, 100, 0, 100)
 image.Position = UDim2.new(0.5, -50, 0.5, -50)
 image.Image = "rbxassetid://123456789"  -- ID загруженной картинки
 image.Parent = gui
+```
+```
 
 ## Прокручиваемая область (ScrollingFrame)
 
 Полезно для длинных списков (инвентарь, чат):
 
+```lua
+```lua
 local scrollFrame = Instance.new("ScrollingFrame")
 scrollFrame.Size = UDim2.new(0, 300, 0, 400)
 scrollFrame.Position = UDim2.new(0.5, -150, 0.5, -200)
 scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 800)  -- высота содержимого
 scrollFrame.ScrollBarThickness = 5
 scrollFrame.Parent = gui
+```
+```
 
+```lua
 -- Добавляем элементы внутрь
+```lua
 for i = 1, 20 do
     local item = Instance.new("TextLabel")
     item.Size = UDim2.new(1, -10, 0, 30)
     item.Position = UDim2.new(0, 5, 0, (i-1) * 35)
     item.Text = "Предмет " .. i
     item.Parent = scrollFrame
+```
 end
+```
 
 ## Красивые кнопки
 
+```lua
+```lua
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 200, 0, 50)
 button.Position = UDim2.new(0.5, -100, 0.5, -25)
@@ -150,84 +204,144 @@ button.TextColor3 = Color3.fromRGB(255, 255, 255)  -- белый текст
 button.Font = Enum.Font.GothamBold
 button.TextSize = 18
 button.Parent = gui
+```
+```
 
+```lua
 -- Скругление углов
+```lua
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 10)  -- радиус 10 пикселей
 corner.Parent = button
+```
+```
 
+```lua
 -- Обводка
+```lua
 local stroke = Instance.new("UIStroke")
 stroke.Color = Color3.fromRGB(255, 255, 255)
 stroke.Thickness = 2
 stroke.Parent = button
+```
+```
 
+```lua
 -- Эффект при наведении
+```lua
 button.MouseEnter:Connect(function()
     button.BackgroundColor3 = Color3.fromRGB(0, 200, 255)  -- светлее
+```
 end)
+```
 
+```lua
+```lua
 button.MouseLeave:Connect(function()
     button.BackgroundColor3 = Color3.fromRGB(0, 150, 255)  -- обратно
+```
 end)
+```
 
 ## Прозрачность и видимость
 
+```lua
+```lua
 local frame = Instance.new("Frame")
 frame.BackgroundTransparency = 0.5  -- полупрозрачный
 frame.Visible = true  -- видимый
 frame.Visible = false  -- скрыть
+```
+```
 
 ## Открыть/закрыть меню
 
+```lua
+```lua
 local menu = Instance.new("Frame")
 menu.Size = UDim2.new(0, 300, 0, 400)
 menu.Position = UDim2.new(0.5, -150, 0.5, -200)
 menu.Visible = false  -- скрыто по умолчанию
 menu.Parent = gui
+```
+```
 
+```lua
+```lua
 local toggleButton = Instance.new("TextButton")
 toggleButton.Text = "Меню"
 toggleButton.Parent = gui
 -- ... размер и позиция ...
+```
+```
 
+```lua
+```lua
 toggleButton.MouseButton1Click:Connect(function()
     menu.Visible = not menu.Visible  -- переключаем
+```
 end)
+```
 
 ## Анимация (Tween)
 
 Плавное перемещение и изменение размера:
 
+```lua
+```lua
 local TweenService = game:GetService("TweenService")
+```
+```
 
+```lua
+```lua
 local frame = Instance.new("Frame")
 -- ... настройки ...
+```
+```
 
+```lua
+```lua
 local goal = {Position = UDim2.new(0.5, -100, 0.5, -100)}  -- куда двигать
 local info = TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)  -- 1 секунда
 local tween = TweenService:Create(frame, info, goal)
+```
 tween:Play()
+```
 
 ## Полный пример: окно с монетами
 
 Скопируй в StarterGui → LocalScript:
 
+```lua
+```lua
 local gui = Instance.new("ScreenGui")
 gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+```
+```
 
+```lua
 -- Задний фон
+```lua
 local frame = Instance.new("Frame")
 frame.Size = UDim2.new(0, 300, 0, 200)
 frame.Position = UDim2.new(0.5, -150, 0.5, -100)
 frame.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
 frame.Parent = gui
+```
+```
 
+```lua
+```lua
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 10)
 corner.Parent = frame
+```
+```
 
+```lua
 -- Заголовок
+```lua
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 30)
 title.Position = UDim2.new(0, 0, 0, 10)
@@ -237,8 +351,12 @@ title.TextSize = 20
 title.Font = Enum.Font.GothamBold
 title.BackgroundTransparency = 1
 title.Parent = frame
+```
+```
 
+```lua
 -- Счётчик монет
+```lua
 local coinsLabel = Instance.new("TextLabel")
 coinsLabel.Size = UDim2.new(1, 0, 0, 30)
 coinsLabel.Position = UDim2.new(0, 0, 0, 50)
@@ -247,8 +365,12 @@ coinsLabel.TextColor3 = Color3.fromRGB(255, 200, 0)
 coinsLabel.TextSize = 18
 coinsLabel.BackgroundTransparency = 1
 coinsLabel.Parent = frame
+```
+```
 
+```lua
 -- Кнопка
+```lua
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 150, 0, 40)
 button.Position = UDim2.new(0.5, -75, 0, 100)
@@ -257,35 +379,61 @@ button.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
 button.TextColor3 = Color3.fromRGB(255, 255, 255)
 button.Font = Enum.Font.GothamBold
 button.Parent = frame
+```
+```
 
+```lua
+```lua
 local btnCorner = Instance.new("UICorner")
 btnCorner.CornerRadius = UDim.new(0, 8)
 btnCorner.Parent = button
+```
+```
 
+```lua
+```lua
 local coins = 0
+```
+```
 
+```lua
+```lua
 button.MouseButton1Click:Connect(function()
     coins = coins + 1
     coinsLabel.Text = "Монет: " .. coins
+```
 end)
+```
 
 ## Частые ошибки
 
 Ошибка 1: забыл Parent
+```lua
+```lua
 local button = Instance.new("TextButton")
 -- ОШИБКА! Кнопка создана но не показана
 button.Parent = gui  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 2: GUI в ServerScript
 GUI работает ТОЛЬКО в LocalScript! Сервер не может создавать интерфейс для игрока.
 
 Ошибка 3: UDim2 без new
+```lua
+```lua
 button.Size = UDim2(0, 200, 0, 50)  -- ОШИБКА!
 button.Size = UDim2.new(0, 200, 0, 50)  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 4: не WaitForChild
+```lua
+```lua
 game.Players.LocalPlayer.PlayerGui  -- может сработать слишком рано
 game.Players.LocalPlayer:WaitForChild("PlayerGui")  -- ПРАВИЛЬНО
+```
+```
 
 ## Задания для практики
 

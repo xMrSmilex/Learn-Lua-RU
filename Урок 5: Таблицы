@@ -10,12 +10,20 @@
 
 Простой список значений, доступ по номерам (начиная с 1):
 
+```lua
+```lua
 local fruits = {"Яблоко", "Банан", "Апельсин", "Груша"}
+```
+```
 
+```lua
+```lua
 print(fruits[1])  -- Яблоко (первый элемент)
 print(fruits[2])  -- Банан (второй элемент)
 print(fruits[3])  -- Апельсин (третий элемент)
 print(fruits[4])  -- Груша (четвёртый элемент)
+```
+```
 
 Важно: в Lua отсчёт начинается с 1, не с 0 как в других языках!
 
@@ -23,35 +31,55 @@ print(fruits[4])  -- Груша (четвёртый элемент)
 
 Используй table.insert():
 
+```lua
+```lua
 local items = {"Меч", "Щит"}
 table.insert(items, "Зелье")  -- добавляем в конец
 print(items[3])  -- Зелье
+```
+```
 
 Можно вставить в конкретное место:
 
+```lua
+```lua
 table.insert(items, 2, "Лук")  -- вставить на позицию 2
 -- теперь items = {"Меч", "Лук", "Щит", "Зелье"}
+```
+```
 
 ## Удалить элемент
 
 Используй table.remove():
 
+```lua
+```lua
 local items = {"Меч", "Щит", "Зелье"}
 table.remove(items, 2)  -- удалить второй элемент
 -- теперь items = {"Меч", "Зелье"}
+```
+```
 
 ## Узнать размер таблицы
 
 Знак # показывает сколько элементов:
 
+```lua
+```lua
 local items = {"Меч", "Щит", "Зелье"}
 print(#items)  -- 3
+```
+```
 
 Очень полезно для циклов:
 
+```lua
+```lua
 for i = 1, #items do
     print(i .. ": " .. items[i])
+```
 end
+```
 
 Результат:
 1: Меч
@@ -62,27 +90,47 @@ end
 
 Можно давать элементам имена вместо номеров:
 
+```lua
+```lua
 local player = {
     name = "Алекс",
     health = 100,
     coins = 500,
     level = 15
 }
+```
+```
 
+```lua
+```lua
 print(player.name)     -- Алекс
 print(player.health)   -- 100
 print(player.coins)    -- 500
+```
+```
 
+```lua
 -- Можно менять значения:
+```lua
 player.health = 80
 player.coins = player.coins + 200
+```
+```
 
+```lua
+```lua
 print(player.health)   -- 80
 print(player.coins)    -- 700
+```
+```
 
+```lua
 -- Можно добавлять новые ключи:
+```lua
 player.mana = 50
 print(player.mana)     -- 50
+```
+```
 
 Два способа доступа (одинаково работают):
 player.health    -- через точку
@@ -90,39 +138,63 @@ player["health"] -- через скобки
 
 Второй способ удобен когда ключ хранится в переменной:
 
+```lua
+```lua
 local key = "coins"
 print(player[key])  -- 700
+```
+```
 
 ## Смешанные таблицы
 
 Можно комбинировать список и словарь:
 
+```lua
+```lua
 local game = {
     name = "Моя игра",
     players = 10,
     items = {"Меч", "Щит", "Зелье"}  -- таблица внутри таблицы!
 }
+```
+```
 
+```lua
+```lua
 print(game.name)        -- Моя игра
 print(game.items[1])    -- Меч (обращение к вложенной таблице)
 print(game.items[2])    -- Щит
+```
+```
 
 ## Таблица внутри таблицы
 
 Можно хранить данные о нескольких игроках:
 
+```lua
+```lua
 local players = {
     {name = "Алекс", score = 100},
     {name = "Мария", score = 250},
     {name = "Олег", score = 75}
 }
+```
+```
 
+```lua
+```lua
 print(players[1].name)   -- Алекс
 print(players[2].score)  -- 250
+```
+```
 
+```lua
+```lua
 for i = 1, #players do
     print(players[i].name .. ": " .. players[i].score)
+```
 end
+```
 
 Результат:
 Алекс: 100
@@ -133,26 +205,46 @@ end
 
 Для таблиц-словарей используй pairs:
 
+```lua
+```lua
 local player = {name = "Алекс", health = 100, coins = 500}
+```
+```
 
+```lua
+```lua
 for key, value in pairs(player) do
     print(key .. " = " .. value)
+```
 end
+```
 
 Результат (порядок может быть любым):
+```lua
+```lua
 name = Алекс
 health = 100
 coins = 500
+```
+```
 
 ## Цикл по списку (ipairs)
 
 Для таблиц-списков используй ipairs (гарантирует порядок с 1):
 
+```lua
+```lua
 local items = {"Меч", "Щит", "Зелье"}
+```
+```
 
+```lua
+```lua
 for index, value in ipairs(items) do
     print(index .. ": " .. value)
+```
 end
+```
 
 Результат:
 1: Меч
@@ -163,8 +255,14 @@ end
 
 Проверить есть ли элемент:
 
+```lua
+```lua
 local items = {"Меч", "Щит", "Зелье"}
+```
+```
 
+```lua
+```lua
 local function hasItem(list, item)
     for i = 1, #list do
         if list[i] == item then
@@ -172,47 +270,89 @@ local function hasItem(list, item)
         end
     end
     return false
+```
 end
+```
 
+```lua
+```lua
 print(hasItem(items, "Меч"))    -- true
 print(hasItem(items, "Посох"))  -- false
+```
+```
 
 ## Подсчёт суммы в таблице
 
+```lua
+```lua
 local scores = {100, 250, 75, 300, 50}
 local total = 0
+```
+```
 
+```lua
+```lua
 for i = 1, #scores do
     total = total + scores[i]
+```
 end
+```
 
+```lua
+```lua
 print("Общий счёт: " .. total)  -- 775
+```
+```
 
 ## Пустая таблица
 
 Можно создать пустую таблицу и заполнять позже:
 
+```lua
+```lua
 local inventory = {}  -- пустая таблица
+```
+```
 
+```lua
+```lua
 table.insert(inventory, "Меч")
 table.insert(inventory, "Щит")
+```
+```
 
+```lua
+```lua
 print(#inventory)  -- 2
+```
+```
 
 ## Частые ошибки
 
 Ошибка 1: отсчёт с 0
+```lua
+```lua
 local items = {"A", "B", "C"}
 print(items[0])  -- nil! В Lua отсчёт с 1
 print(items[1])  -- "A" — ПРАВИЛЬНО
+```
+```
 
 Ошибка 2: запятая вместо точки
+```lua
+```lua
 print(player.name)   -- ПРАВИЛЬНО
 print(player,name)   -- ОШИБКА!
+```
+```
 
 Ошибка 3: забыл кавычки у ключа
+```lua
+```lua
 local p = {name = "Алекс"}  -- ПРАВИЛЬНО
 local p = {name = Алекс}    -- ОШИБКА! Алекс без кавычек — переменная
+```
+```
 
 Ошибка 4: путаю ipairs и pairs
 -- ipairs — для списков (индексы 1, 2, 3)
@@ -244,18 +384,30 @@ local p = {name = Алекс}    -- ОШИБКА! Алекс без кавыче
 
 -- Урок 5: Таблицы
 
+```lua
+```lua
 print("========== УРОК 5: ТАБЛИЦЫ ==========")
 print("")
+```
+```
 
+```lua
 -- Таблица-список
+```lua
 print("Таблица-список:")
 local fruits = {"Яблоко", "Банан", "Апельсин"}
 for i = 1, #fruits do
     print(i .. ": " .. fruits[i])
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Добавление и удаление
+```lua
 print("Добавление и удаление:")
 local items = {"Меч", "Щит"}
 print("Было: " .. #items)
@@ -263,8 +415,12 @@ table.insert(items, "Зелье")
 print("Стало: " .. #items)
 print(items[3])
 print("")
+```
+```
 
+```lua
 -- Таблица-словарь
+```lua
 print("Таблица-словарь:")
 local player = {
     name = "Алекс",
@@ -275,15 +431,25 @@ print(player.name .. " имеет " .. player.coins .. " монет")
 player.health = 80
 print("Здоровье после боя: " .. player.health)
 print("")
+```
+```
 
+```lua
 -- pairs
+```lua
 print("pairs:")
 for key, value in pairs(player) do
     print(key .. " = " .. tostring(value))
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Таблица внутри таблицы
+```lua
 print("Игроки:")
 local players = {
     {name = "Алекс", score = 100},
@@ -292,10 +458,16 @@ local players = {
 }
 for i = 1, #players do
     print(players[i].name .. ": " .. players[i].score)
+```
 end
+```lua
 print("")
+```
+```
 
+```lua
 -- Поиск
+```lua
 print("Поиск:")
 local function hasItem(list, item)
     for i = 1, #list do
@@ -304,20 +476,34 @@ local function hasItem(list, item)
         end
     end
     return false
+```
 end
+```lua
 print("Есть Меч? " .. tostring(hasItem(items, "Меч")))
 print("Есть Посох? " .. tostring(hasItem(items, "Посох")))
 print("")
+```
+```
 
+```lua
 -- Сумма
+```lua
 print("Сумма:")
 local numbers = {10, 20, 30, 40, 50}
 local total = 0
 for i = 1, #numbers do
     total = total + numbers[i]
+```
 end
+```lua
 print("Сумма: " .. total)
 print("Среднее: " .. (total / #numbers))
+```
+```
 
+```lua
+```lua
 print("")
 print("========== КОНЕЦ УРОКА 5 ==========")
+```
+```
