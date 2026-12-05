@@ -28,8 +28,12 @@ Roblox Studio — это программа где делают игры для 
 
 Удали всё что там написано и вставь:
 
+```lua
+```lua
 print("Привет, Roblox!")
 print("Мой первый скрипт работает!")
+```
+```
 
 Нажми Play. В нижнем окне (Output) увидишь:
 Привет, Roblox!
@@ -40,11 +44,15 @@ print("Мой первый скрипт работает!")
 Можно создавать объекты прямо из скрипта:
 
 -- Создаём куб
+```lua
+```lua
 local part = Instance.new("Part")  -- создаём деталь
 part.Position = Vector3.new(0, 10, 0)  -- позиция (X, Y, Z)
 part.Size = Vector3.new(5, 2, 5)  -- размер
 part.Color = Color3.fromRGB(255, 0, 0)  -- красный цвет
 part.Parent = workspace  -- помещаем в мир
+```
+```
 
 Запусти и увидишь красный блок в воздухе!
 
@@ -58,44 +66,64 @@ Instance.new("Part") — создать новую деталь типа Part
 
 ## Меняем материал
 
+```lua
+```lua
 part.Material = Enum.Material.Glass  -- стекло
 part.Material = Enum.Material.Wood   -- дерево
 part.Material = Enum.Material.Metal  -- металл
+```
+```
 
 ## Меняем прозрачность
 
+```lua
+```lua
 part.Transparency = 0.5  -- 0 = видимая, 1 = невидимая
 part.Transparency = 0    -- обратно видимая
+```
+```
 
 ## Создаём сферу
 
+```lua
+```lua
 local sphere = Instance.new("Part")
 sphere.Shape = Enum.PartType.Ball  -- делаем сферой
 sphere.Position = Vector3.new(10, 10, 0)
 sphere.Size = Vector3.new(5, 5, 5)
 sphere.Color = Color3.fromRGB(0, 0, 255)  -- синий
 sphere.Parent = workspace
+```
+```
 
 ## Создаём несколько объектов циклом
 
+```lua
+```lua
 for i = 1, 10 do
     local cube = Instance.new("Part")
     cube.Position = Vector3.new(i * 5, 5, 0)  -- в ряд
     cube.Size = Vector3.new(3, 3, 3)
     cube.Color = Color3.fromRGB(i * 25, 100, 200)
     cube.Parent = workspace
+```
 end
+```
 
 Получится ряд из 10 разноцветных кубов!
 
 ## Лестница из блоков
 
+```lua
+```lua
 for i = 1, 10 do
     local step = Instance.new("Part")
     step.Position = Vector3.new(i * 3, i * 2, 0)
     step.Size = Vector3.new(3, 1, 5)
     step.Parent = workspace
+```
 end
+```
 
 ## Разные формы
 
@@ -116,73 +144,121 @@ Enum.PartType.Block — куб (по умолчанию)
 
 Можно искать существующие объекты по имени:
 
+```lua
+```lua
 local myPart = workspace:FindFirstChild("SomePart")
 if myPart then
     myPart.Color = Color3.fromRGB(0, 255, 0)  -- зелёный
+```
 end
+```
 
 ## Удаление объекта
 
+```lua
+```lua
 local part = workspace:FindFirstChild("SomePart")
 if part then
     part:Destroy()  -- удалить навсегда
+```
 end
+```
 
 ## Ожидание (задержка)
 
+```lua
+```lua
 wait(2)  -- подождать 2 секунды
 print("Прошло 2 секунды!")
+```
+```
 
 Пример с анимацией:
 
+```lua
+```lua
 local part = Instance.new("Part")
 part.Position = Vector3.new(0, 20, 0)
 part.Parent = workspace
+```
+```
 
+```lua
+```lua
 for i = 1, 10 do
     part.Position = part.Position - Vector3.new(0, 2, 0)  -- падает вниз
     wait(0.5)  -- ждём полсекунды
+```
 end
+```
 
 ## Сервисы Roblox
 
 Самые важные сервисы:
 
+```lua
+```lua
 local Players = game:GetService("Players")  -- игроки
 local Workspace = game:GetService("Workspace")  -- мир
 local ReplicatedStorage = game:GetService("ReplicatedStorage")  -- общее хранилище
 local ServerStorage = game:GetService("ServerStorage")  -- серверное хранилище
 local Lighting = game:GetService("Lighting")  -- освещение
+```
+```
 
 ## Меняем время суток
 
+```lua
+```lua
 local Lighting = game:GetService("Lighting")
 Lighting.TimeOfDay = "12:00:00"  -- полдень
 Lighting.TimeOfDay = "00:00:00"  -- полночь
+```
+```
 
 ## Меняем гравитацию
 
+```lua
+```lua
 workspace.Gravity = 50  -- слабая гравитация (обычно 196)
 workspace.Gravity = 196  -- обратно нормальная
+```
+```
 
 ## Частые ошибки
 
 Ошибка 1: забыл Parent
+```lua
+```lua
 local part = Instance.new("Part")
 -- ОШИБКА! Объект создан но не помещён в мир
 part.Parent = workspace  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 2: синтаксис Vector3
+```lua
+```lua
 part.Position = (0, 10, 0)  -- ОШИБКА!
 part.Position = Vector3.new(0, 10, 0)  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 3: забыл скобки new()
+```lua
+```lua
 local part = Instance.new("Part")  -- ПРАВИЛЬНО
 local part = Instance.new "Part"   -- может работать, но лучше со скобками
+```
+```
 
 Ошибка 4: опечатка в имени сервиса
+```lua
+```lua
 game:GetService("Workspace")  -- ПРАВИЛЬНО
 game:GetService("WorkSpace")  -- ОШИБКА! Чувствительно к регистру
+```
+```
 
 ## Задания для практики
 
@@ -206,9 +282,15 @@ game:GetService("WorkSpace")  -- ОШИБКА! Чувствительно к р�
 -- Урок 6: Первый скрипт в Roblox
 -- Вставь в ServerScriptService → Script
 
+```lua
+```lua
 print("========== УРОК 6: ROBLOX ==========")
+```
+```
 
+```lua
 -- Создаём один куб
+```lua
 print("Создаю красный куб...")
 local part = Instance.new("Part")
 part.Position = Vector3.new(0, 10, 0)
@@ -216,10 +298,18 @@ part.Size = Vector3.new(5, 2, 5)
 part.Color = Color3.fromRGB(255, 0, 0)
 part.Material = Enum.Material.Metal
 part.Parent = workspace
+```
+```
 
+```lua
+```lua
 wait(1)  -- подождать секунду
+```
+```
 
+```lua
 -- Создаём сферу
+```lua
 print("Создаю синюю сферу...")
 local sphere = Instance.new("Part")
 sphere.Shape = Enum.PartType.Ball
@@ -227,10 +317,18 @@ sphere.Position = Vector3.new(10, 10, 0)
 sphere.Size = Vector3.new(5, 5, 5)
 sphere.Color = Color3.fromRGB(0, 0, 255)
 sphere.Parent = workspace
+```
+```
 
+```lua
+```lua
 wait(1)
+```
+```
 
+```lua
 -- Создаём ряд из 5 кубов
+```lua
 print("Создаю ряд кубов...")
 for i = 1, 5 do
     local cube = Instance.new("Part")
@@ -238,21 +336,47 @@ for i = 1, 5 do
     cube.Size = Vector3.new(3, 3, 3)
     cube.Color = Color3.fromRGB(i * 50, 100, 200 - i * 30)
     cube.Parent = workspace
+```
 end
+```
 
+```lua
+```lua
 wait(1)
+```
+```
 
+```lua
 -- Меняем время суток
+```lua
 print("Меняю время суток...")
 local Lighting = game:GetService("Lighting")
 Lighting.TimeOfDay = "20:00:00"  -- вечер
+```
+```
 
+```lua
+```lua
 wait(1)
+```
+```
 
+```lua
 -- Гравитация
+```lua
 print("Меняю гравитацию...")
 workspace.Gravity = 50  -- слабая гравитация
+```
+```
 
+```lua
+```lua
 wait(2)
+```
+```
 
+```lua
+```lua
 print("========== КОНЕЦ УРОКА 6 ==========")
+```
+```

@@ -28,26 +28,44 @@ RemoteEvent — это мост между ними. Клиент отправл
 
 ## Серверный скрипт (в ServerScriptService)
 
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("GiveCoins")
+```
+```
 
+```lua
+```lua
 if not remoteEvent then
     print("RemoteEvent не найден!")
     return
+```
 end
+```
 
+```lua
+```lua
 remoteEvent.OnServerEvent:Connect(function(player, amount)
     print(player.Name .. " запросил " .. amount .. " монет")
     -- Выдаём монеты (пока что просто выводим)
+```
 end)
+```
 
 ## Клиентский скрипт (LocalScript в StarterGui)
 
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("GiveCoins")
+```
+```
 
+```lua
 -- Отправляем запрос
 remoteEvent:FireServer(100)  -- запросить 100 монет
+```
 
 Когда запустишь — сервер увидит сообщение.
 
@@ -62,107 +80,189 @@ remoteEvent:FireServer(100)  -- запросить 100 монет
 ## Передача нескольких аргументов
 
 Клиент:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("BuyItem")
+```
 remoteEvent:FireServer("Меч", 1, 500)  -- предмет, количество, цена
+```
 
 Сервер:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("BuyItem")
+```
+```
 
+```lua
+```lua
 remoteEvent.OnServerEvent:Connect(function(player, itemName, quantity, price)
     print(player.Name .. " хочет купить " .. quantity .. "x " .. itemName .. " за " .. price)
+```
 end)
+```
 
 ## Сервер → Клиент (обратное направление)
 
 Сервер тоже может отправлять данные клиенту через FireClient:
 
 Сервер:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("Notification")
+```
+```
 
 remoteEvent:FireClient(player, "Поздравляем!", 500)
 
 Клиент:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("Notification")
+```
+```
 
+```lua
+```lua
 remoteEvent.OnClientEvent:Connect(function(message, coins)
     print(message)  -- "Поздравляем!"
     print("Получено монет: " .. coins)
+```
 end)
+```
 
 ## FireAllClients — отправить всем игрокам
 
 Сервер:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("Announcement")
+```
 remoteEvent:FireAllClients("Событие началось!")
+```
 
 Клиент (у всех):
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("Announcement")
+```
+```
 
+```lua
+```lua
 remoteEvent.OnClientEvent:Connect(function(message)
     print(message)  -- "Событие началось!"
+```
 end)
+```
 
 ## Пример: кнопка выдачи монет (полный код)
 
 Создай в ReplicatedStorage RemoteEvent с именем "GiveCoins".
 
 Серверный скрипт (ServerScriptService):
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("GiveCoins")
+```
+```
 
+```lua
 -- Таблица для хранения монет (временная)
+```lua
 local playerCoins = {}
+```
+```
 
+```lua
+```lua
 remoteEvent.OnServerEvent:Connect(function(player, amount)
     -- Если у игрока ещё нет записи — создаём
     if not playerCoins[player.Name] then
         playerCoins[player.Name] = 0
     end
+```
+```
     
+```lua
     -- Выдаём монеты
+```lua
     playerCoins[player.Name] = playerCoins[player.Name] + amount
+```
+```
     
+```lua
+```lua
     print(player.Name .. " получил " .. amount .. " монет. Всего: " .. playerCoins[player.Name])
+```
+```
     
+```lua
     -- Отправляем обратно клиенту его баланс
     remoteEvent:FireClient(player, playerCoins[player.Name])
 end)
+```
 
 Клиентский скрипт (StarterGui → LocalScript):
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("GiveCoins")
+```
+```
 
+```lua
 -- Создаём кнопку
+```lua
 local gui = Instance.new("ScreenGui")
 gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+```
+```
 
+```lua
+```lua
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 200, 0, 50)
 button.Position = UDim2.new(0.5, -100, 0.5, -25)
 button.Text = "Получить 100 монет"
 button.Parent = gui
+```
+```
 
+```lua
+```lua
 local label = Instance.new("TextLabel")
 label.Size = UDim2.new(0, 200, 0, 30)
 label.Position = UDim2.new(0.5, -100, 0.6, 0)
 label.Text = "Монет: 0"
 label.Parent = gui
+```
+```
 
+```lua
 -- При нажатии отправляем запрос серверу
+```lua
 button.MouseButton1Click:Connect(function()
     remoteEvent:FireServer(100)
+```
 end)
+```
 
+```lua
 -- Когда сервер отвечает — обновляем текст
+```lua
 remoteEvent.OnClientEvent:Connect(function(totalCoins)
     label.Text = "Монет: " .. totalCoins
+```
 end)
+```
 
 ## RemoteFunction (для запросов с ответом)
 
@@ -170,21 +270,33 @@ RemoteEvent — просто отправляет (как письмо).
 RemoteFunction — отправляет и ЖДЁТ ответа (как звонок).
 
 Клиент:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteFunction = ReplicatedStorage:FindFirstChild("GetWeather")
 local result = remoteFunction:InvokeServer("Какая погода?")
 print("Сервер ответил: " .. result)
+```
+```
 
 Сервер:
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteFunction = ReplicatedStorage:FindFirstChild("GetWeather")
+```
+```
 
+```lua
+```lua
 remoteFunction.OnServerInvoke = function(player, question)
     if question == "Какая погода?" then
         return "Солнечно!"
     end
     return "Не знаю"
+```
 end
+```
 
 Важно: клиент ЗАМИРАЕТ пока сервер не ответит. Не используй для долгих операций.
 
@@ -192,22 +304,36 @@ end
 
 Всегда проверяй данные на сервере:
 
+```lua
+```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local remoteEvent = ReplicatedStorage:FindFirstChild("GiveCoins")
+```
+```
 
+```lua
+```lua
 remoteEvent.OnServerEvent:Connect(function(player, amount)
     -- Читер может прислать миллион! Проверяем:
     if amount > 1000 then
         print(player.Name .. " пытался сжульничать!")
         return  -- не выдаём
     end
+```
+```
     
+```lua
+```lua
     if amount < 0 then
         return  -- отрицательное число — точно читер
     end
+```
+```
     
+```lua
     -- Всё ок, выдаём
 end)
+```
 
 ## Частые ошибки
 

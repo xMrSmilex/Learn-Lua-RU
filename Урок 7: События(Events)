@@ -17,9 +17,13 @@
 
 Структура:
 
+```lua
+```lua
 объект.Событие:Connect(function(аргументы)
     -- код который выполнится когда событие произойдёт
+```
 end)
+```
 
 Connect значит "подключись". Ты говоришь: "Когда произойдёт это событие, вызови эту функцию".
 
@@ -29,19 +33,33 @@ Connect значит "подключись". Ты говоришь: "Когда 
 
 Создай куб в Roblox Studio, вставь в него Script:
 
+```lua
+```lua
 local part = script.Parent  -- script.Parent = объект в котором лежит скрипт
+```
+```
 
+```lua
+```lua
 part.Touched:Connect(function(hit)
     print("Кто-то коснулся куба!")
     print("Это был: " .. hit.Name)
+```
 end)
+```
 
 Теперь когда игрок касается куба — в консоли появляется сообщение.
 
 ## Меняем цвет при касании
 
+```lua
+```lua
 local part = script.Parent
+```
+```
 
+```lua
+```lua
 part.Touched:Connect(function(hit)
     -- Проверяем что коснулся именно игрок
     local player = game.Players:GetPlayerFromCharacter(hit.Parent)
@@ -49,7 +67,9 @@ part.Touched:Connect(function(hit)
         part.Color = Color3.fromRGB(math.random(0, 255), math.random(0, 255), math.random(0, 255))
         print(player.Name .. " коснулся куба!")
     end
+```
 end)
+```
 
 Каждый раз когда игрок касается куба — он меняет цвет на случайный.
 
@@ -57,19 +77,31 @@ end)
 
 Создай Part, вставь в него ClickDetector и Script:
 
+```lua
+```lua
 local part = script.Parent
 local clickDetector = part:FindFirstChild("ClickDetector")
+```
+```
 
+```lua
+```lua
 if not clickDetector then
     -- Создаём ClickDetector если его нет
     clickDetector = Instance.new("ClickDetector")
     clickDetector.Parent = part
+```
 end
+```
 
+```lua
+```lua
 clickDetector.MouseClick:Connect(function(player)
     print(player.Name .. " нажал на кнопку!")
     -- Тут можно выдать монеты, телепортировать, и т.д.
+```
 end)
+```
 
 ClickDetector — специальный объект который делает Part кликабельным.
 
@@ -77,75 +109,125 @@ ClickDetector — специальный объект который делае�
 
 В ServerScriptService:
 
+```lua
+```lua
 local Players = game:GetService("Players")
+```
+```
 
+```lua
+```lua
 Players.PlayerAdded:Connect(function(player)
     print("Игрок зашёл: " .. player.Name)
+```
+```
     
+```lua
     -- Создаём таблицу для хранения данных игрока
     -- (подробнее в уроке про DataStore)
 end)
+```
 
+```lua
+```lua
 Players.PlayerRemoving:Connect(function(player)
     print("Игрок вышел: " .. player.Name)
+```
 end)
+```
 
 ## Персонаж появляется
 
+```lua
+```lua
 local Players = game:GetService("Players")
+```
+```
 
+```lua
+```lua
 Players.PlayerAdded:Connect(function(player)
     player.CharacterAdded:Connect(function(character)
         print(player.Name .. " появился в игре!")
+```
+```
         
+```lua
         -- Можно выдать оружие, телепортировать на спавн и т.д.
+```lua
         local humanoid = character:FindFirstChild("Humanoid")
         if humanoid then
             humanoid.WalkSpeed = 25  -- ускоряем ходьбу
         end
     end)
+```
 end)
+```
 
 ## Смерть персонажа
 
+```lua
+```lua
 player.CharacterAdded:Connect(function(character)
     local humanoid = character:FindFirstChild("Humanoid")
     if humanoid then
         humanoid.Died:Connect(function()
             print(player.Name .. " умер!")
+```
+```
             
+```lua
             -- Можно возродить через 3 секунды
+```lua
             wait(3)
             player:LoadCharacter()  -- возрождение
         end)
     end
+```
 end)
+```
 
 ## Таймер — событие по времени
 
+```lua
+```lua
 while true do
     wait(10)
     print("Прошло 10 секунд!")
+```
 end
+```
 
 Но лучше использовать task.spawn для фоновых задач:
 
+```lua
+```lua
 task.spawn(function()
     while true do
         wait(60)
         print("Прошла минута!")
         -- Например: выдать всем игрокам по 10 монет
     end
+```
 end)
+```
 
 ## Событие Changed — значение изменилось
 
+```lua
+```lua
 local part = script.Parent
+```
+```
 
+```lua
+```lua
 part.Changed:Connect(function(property)
     print("Изменилось свойство: " .. property)
     print("Новое значение: " .. tostring(part[property]))
+```
 end)
+```
 
 Срабатывает когда меняется цвет, размер, позиция — любое свойство.
 
@@ -153,17 +235,29 @@ end)
 
 Это работает только в LocalScript (в StarterGui или StarterPlayer):
 
+```lua
+```lua
 local UserInputService = game:GetService("UserInputService")
+```
+```
 
+```lua
+```lua
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end  -- не обрабатываем если игра уже использовала
+```
+```
     
+```lua
+```lua
     if input.KeyCode == Enum.KeyCode.E then
         print("Нажата клавиша E!")
     elseif input.KeyCode == Enum.KeyCode.Space then
         print("Пробел!")
     end
+```
 end)
+```
 
 ## Серверные и клиентские скрипты
 
@@ -181,70 +275,124 @@ LocalScript:
 
 Серверный скрипт (в Part с ClickDetector):
 
+```lua
+```lua
 local part = script.Parent
+```
+```
 
 part.ClickDetector.MouseClick:Connect(function(player)
+```lua
+```lua
     local character = player.Character
     if character then
         character:MoveTo(Vector3.new(0, 50, 0))  -- телепорт
     end
+```
 end)
+```
 
 ## Пример: дверь которая открывается при касании
 
+```lua
+```lua
 local door = script.Parent
 local isOpen = false
+```
+```
 
+```lua
+```lua
 door.Touched:Connect(function(hit)
     if isOpen then return end
     isOpen = true
+```
+```
     
+```lua
     -- "Открываем" — перемещаем вверх
+```lua
     for i = 1, 10 do
         door.Position = door.Position + Vector3.new(0, 0.5, 0)
         wait(0.1)
     end
+```
+```
     
+```lua
+```lua
     wait(3)  -- ждём 3 секунды
+```
+```
     
+```lua
     -- "Закрываем" — перемещаем вниз
+```lua
     for i = 1, 10 do
         door.Position = door.Position - Vector3.new(0, 0.5, 0)
         wait(0.1)
     end
+```
+```
     
+```lua
+```lua
     isOpen = false
+```
 end)
+```
 
 ## Отключение события
 
 Можно отключить обработчик:
 
+```lua
+```lua
 local connection = part.Touched:Connect(function(hit)
     print("Касание!")
+```
 end)
+```
 
+```lua
 -- Позже:
 connection:Disconnect()  -- больше не реагирует
+```
 
 ## Частые ошибки
 
 Ошибка 1: забыл Connect с большой буквы
+```lua
+```lua
 part.Touched:connect(...)  -- ОШИБКА!
 part.Touched:Connect(...)  -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 2: скобки не там
+```lua
+```lua
 part.Touched:Connect(function)
     -- код
+```
 end)  -- ОШИБКА! Закрывающая скобка не там
+```
 
+```lua
+```lua
 part.Touched:Connect(function()
     -- код
+```
 end)  -- ПРАВИЛЬНО
+```
 
 Ошибка 3: перепутал Players и Player
+```lua
+```lua
 game.Players  -- ПРАВИЛЬНО (сервис всех игроков)
 game.Player   -- ОШИБКА!
+```
+```
 
 ## Задания для практики
 
@@ -269,22 +417,44 @@ game.Player   -- ОШИБКА!
 
 -- Урок 7: События
 
+```lua
+```lua
 print("========== УРОК 7: СОБЫТИЯ ==========")
+```
+```
 
+```lua
+```lua
 local Players = game:GetService("Players")
+```
+```
 
+```lua
 -- Игрок заходит
+```lua
 Players.PlayerAdded:Connect(function(player)
     print("Зашёл: " .. player.Name)
+```
+```
     
+```lua
+```lua
     player.CharacterAdded:Connect(function(character)
         print(player.Name .. " появился")
+```
+```
         
+```lua
+```lua
         local humanoid = character:FindFirstChild("Humanoid")
         if humanoid then
             humanoid.WalkSpeed = 25
             print("Скорость увеличена!")
+```
+```
             
+```lua
+```lua
             humanoid.Died:Connect(function()
                 print(player.Name .. " умер")
                 wait(3)
@@ -292,46 +462,76 @@ Players.PlayerAdded:Connect(function(player)
             end)
         end
     end)
+```
 end)
+```
 
+```lua
 -- Игрок выходит
+```lua
 Players.PlayerRemoving:Connect(function(player)
     print("Вышел: " .. player.Name)
+```
 end)
+```
 
+```lua
 -- Создаём куб с событием касания
+```lua
 local cube = Instance.new("Part")
 cube.Position = Vector3.new(0, 5, 0)
 cube.Size = Vector3.new(5, 5, 5)
 cube.Anchored = true
 cube.Parent = workspace
+```
+```
 
+```lua
+```lua
 cube.Touched:Connect(function(hit)
     local player = Players:GetPlayerFromCharacter(hit.Parent)
     if player then
         cube.Color = Color3.fromRGB(math.random(0,255), math.random(0,255), math.random(0,255))
         print(player.Name .. " коснулся куба")
     end
+```
 end)
+```
 
+```lua
 -- Создаём кнопку телепортации
+```lua
 local button = Instance.new("Part")
 button.Position = Vector3.new(10, 3, 0)
 button.Size = Vector3.new(3, 1, 3)
 button.Anchored = true
 button.Color = Color3.fromRGB(0, 255, 0)
 button.Parent = workspace
+```
+```
 
+```lua
+```lua
 local clickDetector = Instance.new("ClickDetector")
 clickDetector.Parent = button
+```
+```
 
+```lua
+```lua
 clickDetector.MouseClick:Connect(function(player)
     local character = player.Character
     if character then
         character:MoveTo(Vector3.new(0, 30, 0))
         print(player.Name .. " телепортирован")
     end
+```
 end)
+```
 
+```lua
+```lua
 print("Всё работает! Попробуй коснуться куба и нажать на кнопку.")
 print("========== КОНЕЦ УРОКА 7 ==========")
+```
+```

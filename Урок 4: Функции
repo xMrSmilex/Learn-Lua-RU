@@ -10,16 +10,24 @@
 
 Структура:
 
+```lua
+```lua
 local function имя(аргументы)
     -- код который выполняется при вызове
     return результат  -- не обязательно
+```
 end
+```
 
 Пример самой простой функции:
 
+```lua
+```lua
 local function sayHello()
     print("Привет!")
+```
 end
+```
 
 sayHello()  -- вызовет функцию, выведет: Привет!
 sayHello()  -- ещё раз: Привет!
@@ -29,9 +37,13 @@ sayHello()  -- и ещё: Привет!
 
 Аргументы — это значения которые мы даём функции чтобы она с ними работала:
 
+```lua
+```lua
 local function greet(name)
     print("Привет, " .. name .. "!")
+```
 end
+```
 
 greet("Анна")    -- Привет, Анна!
 greet("Максим")  -- Привет, Максим!
@@ -41,11 +53,15 @@ greet("Олег")    -- Привет, Олег!
 
 Можно передавать несколько аргументов:
 
+```lua
+```lua
 local function introduce(name, age, city)
     print("Имя: " .. name)
     print("Возраст: " .. age)
     print("Город: " .. city)
+```
 end
+```
 
 introduce("Анна", 25, "Москва")
 
@@ -58,141 +74,247 @@ introduce("Анна", 25, "Москва")
 
 Функция может не только делать что-то, но и возвращать результат:
 
+```lua
+```lua
 local function add(a, b)
     return a + b
+```
 end
+```
 
+```lua
+```lua
 local result = add(5, 3)
 print(result)  -- 8
+```
+```
 
+```lua
+```lua
 print(add(10, 20))  -- 30
 print(add(100, 200))  -- 300
+```
+```
 
+```lua
 return означает "верни это значение тому кто вызвал функцию".
+```
 
 Ещё пример:
 
+```lua
+```lua
 local function square(x)
     return x * x
+```
 end
+```
 
+```lua
+```lua
 print(square(5))   -- 25
 print(square(10))  -- 100
+```
+```
 
 После return функция сразу завершается:
 
+```lua
+```lua
 local function test()
     print("Это выведется")
     return 42
     print("Это НЕ выведется")
+```
 end
+```
 
+```lua
+```lua
 print(test())  -- Это выведется, потом 42
+```
+```
 
 ## Функции которые проверяют что-то (возвращают true/false)
 
 Очень полезный тип функций:
 
+```lua
+```lua
 local function isEven(n)
     return n % 2 == 0
+```
 end
+```
 
+```lua
+```lua
 print(isEven(4))   -- true
 print(isEven(7))   -- false
+```
+```
 
+```lua
+```lua
 if isEven(10) then
     print("Чётное!")
+```
 end
+```
 
 Ещё пример:
 
+```lua
+```lua
 local function canDrive(age, hasLicense)
     return age >= 18 and hasLicense == true
+```
 end
+```
 
+```lua
+```lua
 if canDrive(20, true) then
     print("Можно за руль")
 else
     print("Нельзя")
+```
 end
+```
 
 ## Функции для математики
 
+```lua
+```lua
 local function max(a, b)
     if a > b then
         return a
     else
         return b
     end
+```
 end
+```
 
+```lua
+```lua
 print(max(10, 20))  -- 20
 print(max(100, 50))  -- 100
+```
+```
 
+```lua
+```lua
 local function min(a, b)
     if a < b then
         return a
     else
         return b
     end
+```
 end
+```
 
+```lua
+```lua
 print(min(10, 20))  -- 10
+```
+```
 
 ## Функции которые работают с текстом
 
+```lua
+```lua
 local function repeatWord(word, times)
     local result = ""
     for i = 1, times do
         result = result .. word
     end
     return result
+```
 end
+```
 
+```lua
+```lua
 print(repeatWord("Привет", 3))  -- ПриветПриветПривет
 print(repeatWord("a", 5))       -- aaaaa
+```
+```
 
 ## Функции без return
 
 Если в функции нет return, она возвращает nil (ничего):
 
+```lua
+```lua
 local function printSum(a, b)
     print(a + b)
+```
 end
+```
 
+```lua
+```lua
 local result = printSum(5, 3)  -- выведет 8
 print(result)  -- nil (потому что нет return)
+```
+```
 
 ## Локальные переменные внутри функции
 
 Переменные внутри функции живут только внутри неё:
 
+```lua
+```lua
 local function test()
     local x = 10
     print(x)
+```
 end
+```
 
 test()     -- 10
+```lua
+```lua
 print(x)   -- nil! x существует только внутри test()
+```
+```
 
 ## Функция вызывает другую функцию
 
 Можно делать цепочки вызовов:
 
+```lua
+```lua
 local function double(x)
     return x * 2
+```
 end
+```
 
+```lua
+```lua
 local function triple(x)
     return x * 3
+```
 end
+```
 
+```lua
+```lua
 local function doubleThenTriple(x)
     local doubled = double(x)
     return triple(doubled)
+```
 end
+```
 
+```lua
+```lua
 print(doubleThenTriple(5))  -- 30 (5*2=10, 10*3=30)
+```
+```
 
 ## Зачем нужны функции
 
@@ -204,27 +326,47 @@ print(doubleThenTriple(5))  -- 30 (5*2=10, 10*3=30)
 ## Частые ошибки
 
 Ошибка 1: забыл local function
+```lua
+```lua
 function add(a, b)         -- работает но не рекомендуется
 local function add(a, b)   -- ПРАВИЛЬНО
+```
+```
 
 Ошибка 2: забыл return
+```lua
+```lua
 local function add(a, b)
     a + b                  -- ОШИБКА! Ничего не возвращает
+```
 end
+```
 
 Ошибка 3: перепутал порядок аргументов
+```lua
+```lua
 local function divide(a, b)
     return a / b
+```
 end
+```lua
 print(divide(3, 10))  -- 0.3 (3 разделить на 10)
 print(divide(10, 3))  -- 3.333 (10 разделить на 3)
+```
+```
 
 Ошибка 4: не совпадает имя при вызове
+```lua
+```lua
 local function calculateSum(x, y)
     return x + y
+```
 end
+```lua
 print(calculateSum(5, 3))  -- ПРАВИЛЬНО
 print(calcSum(5, 3))       -- ОШИБКА! Другое имя
+```
+```
 
 ## Задания для практики
 
@@ -255,76 +397,124 @@ print(calcSum(5, 3))       -- ОШИБКА! Другое имя
 
 -- Урок 4: Функции
 
+```lua
+```lua
 print("========== УРОК 4: ФУНКЦИИ ==========")
 print("")
+```
+```
 
+```lua
 -- Простая функция
+```lua
 local function sayHello()
     print("Привет!")
+```
 end
 sayHello()
+```lua
 print("")
+```
+```
 
+```lua
 -- Функция с аргументом
+```lua
 local function greet(name)
     print("Привет, " .. name .. "!")
+```
 end
 greet("Анна")
 greet("Максим")
+```lua
 print("")
+```
+```
 
+```lua
 -- Функция с return
+```lua
 local function add(a, b)
     return a + b
+```
 end
+```lua
 print("5 + 3 = " .. add(5, 3))
 print("10 + 20 = " .. add(10, 20))
 print("")
+```
+```
 
+```lua
 -- Проверка чётности
+```lua
 local function isEven(n)
     return n % 2 == 0
+```
 end
+```lua
 print("4 чётное? " .. tostring(isEven(4)))
 print("7 чётное? " .. tostring(isEven(7)))
 print("")
+```
+```
 
+```lua
 -- Большее из двух
+```lua
 local function max(a, b)
     if a > b then
         return a
     else
         return b
     end
+```
 end
+```lua
 print("Большее из 10 и 20: " .. max(10, 20))
 print("Большее из 100 и 50: " .. max(100, 50))
 print("")
+```
+```
 
+```lua
 -- Повтор текста
+```lua
 local function repeatText(text, count)
     local result = ""
     for i = 1, count do
         result = result .. text
     end
     return result
+```
 end
+```lua
 print(repeatText("Ха", 3))
 print("")
+```
+```
 
+```lua
 -- Факториал
+```lua
 local function factorial(n)
     local result = 1
     for i = 1, n do
         result = result * i
     end
     return result
+```
 end
+```lua
 print("Факториал 5 = " .. factorial(5))
 print("Факториал 10 = " .. factorial(10))
 print("")
+```
+```
 
+```lua
 -- Статус по здоровью
+```lua
 local function getStatus(health)
     if health > 50 then
         return "Отлично"
@@ -335,20 +525,34 @@ local function getStatus(health)
     else
         return "Мёртв"
     end
+```
 end
+```lua
 print("Здоровье 100: " .. getStatus(100))
 print("Здоровье 30: " .. getStatus(30))
 print("Здоровье 10: " .. getStatus(10))
 print("Здоровье 0: " .. getStatus(0))
 print("")
+```
+```
 
+```lua
 -- Цельсий в Фаренгейт
+```lua
 local function celsiusToFahrenheit(c)
     return c * 9 / 5 + 32
+```
 end
+```lua
 print("0°C = " .. celsiusToFahrenheit(0) .. "°F")
 print("100°C = " .. celsiusToFahrenheit(100) .. "°F")
 print("25°C = " .. celsiusToFahrenheit(25) .. "°F")
+```
+```
 
+```lua
+```lua
 print("")
 print("========== КОНЕЦ УРОКА 4 ==========")
+```
+```
